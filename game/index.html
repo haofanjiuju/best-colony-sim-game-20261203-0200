@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Hollow — a colony sim</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🏡 Emberfall Hollow</div>
+    <div class="resources">
+      <span class="res" title="Wood — felled by woodcutters">🌲 <b id="res-wood">0</b></span>
+      <span class="res" title="Stone — dug by miners">🪨 <b id="res-stone">0</b></span>
+      <span class="res" title="Food — harvested and baked">🌾 <b id="res-food">0</b></span>
+      <span class="res" title="Planks — sawn at the sawmill">🪵 <b id="res-planks">0</b></span>
+      <span class="res" title="Gold — sold at the market">🪙 <b id="res-gold">0</b></span>
+      <span class="res" title="Colonists / beds">👥 <b id="pop-count">0/0</b></span>
+    </div>
+    <div class="clock">
+      <span id="day-label">Day 1</span>
+      <span id="season-label">🌱 Spring</span>
+      <span id="clock-label">06:30</span>
+      <span class="daybar"><span id="day-progress"></span></span>
+    </div>
+    <div class="controls">
+      <button id="pause-btn" title="Pause (Space)">⏸</button>
+      <button class="speed-btn" data-speed="1" title="Normal speed (1)">1×</button>
+      <button class="speed-btn" data-speed="2" title="Double speed (2)">2×</button>
+      <button class="speed-btn" data-speed="3" title="Triple speed (3)">3×</button>
+      <button id="build-btn" title="Build menu (B)">🔨 Build</button>
+      <button id="mute-btn" title="Sound (M)">🔊</button>
+      <button id="help-btn" title="How to play (H)">?</button>
+    </div>
+  </header>
+  <main>
+    <div id="map-wrap">
+      <canvas id="game-canvas" width="960" height="720"></canvas>
+      <div id="build-palette">
+        <div class="palette-head">
+          <h2>🔨 Build</h2>
+          <button id="palette-close" title="Close (Esc)">✕</button>
+        </div>
+        <p class="palette-hint">Pick a building, then click a tile to raise it. Right-click cancels.</p>
+        <div id="build-cards"></div>
+      </div>
+      <div id="toasts"></div>
+    </div>
+    <aside id="sidebar">
+      <section>
+        <h2>🎯 Goal</h2>
+        <ul id="objectives"></ul>
+      </section>
+      <section>
+        <h2>👥 Colonists</h2>
+        <div id="colonist-list"></div>
+      </section>
+      <section>
+        <h2>🔍 Selected</h2>
+        <div id="selected-panel"></div>
+      </section>
+      <section id="trader-panel">
+        <h2>🧳 Travelling Trader</h2>
+        <p class="sub">The trader is in the hollow — trade while he lasts.</p>
+        <div id="trader-deals"></div>
+      </section>
+      <section>
+        <h2>📜 Hollow Log</h2>
+        <ul id="event-log"></ul>
+      </section>
+    </aside>
+  </main>
+  <footer id="bottombar">
+    <span><b>B</b> build · <b>Space</b> pause · <b>1/2/3</b> speed · <b>+/-</b> speed · <b>Click</b> a colonist or building to inspect · <b>Right-click</b> cancel · <b>H</b> help</span>
+    <span id="bottom-hint">Keep everyone fed and housed — winter is coming.</span>
+  </footer>
+</div>
+
+<div id="help-overlay" class="overlay">
+  <div class="overlay-card">
+    <h2>🏡 How to play Emberfall Hollow</h2>
+    <p>You lead six settlers in a forest clearing. Raise a settlement that can feed itself through winter.</p>
+    <ul>
+      <li><b>Build (B):</b> open the build menu, pick a building, click a tile. A builder raises it — nothing gets built without one.</li>
+      <li><b>Work:</b> click a colonist and give them a role. Woodcutters fell trees, miners dig stone, farmers tend crop plots, sawyers make planks, bakers bake bread.</li>
+      <li><b>Eat &amp; sleep:</b> colonists eat from the storehouse when hungry and sleep at night. No food, no beds — no health.</li>
+      <li><b>Chains:</b> wood → planks at the sawmill, crops → food at the farm, wood → bread at the bakery. The market sells surplus for gold; the trader visits every six days.</li>
+      <li><b>Win:</b> reach 12 colonists with 120 food stockpiled before the end of Winter (Day 40). <b>Lose:</b> if everyone leaves or starves.</li>
+      <li><b>Seasons:</b> 10 days each. Trees regrow in spring and summer, never in winter — and winter appetites are half again as large.</li>
+    </ul>
+    <button id="help-close">Start settling</button>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay">
+  <div class="overlay-card">
+    <h2 id="end-title"></h2>
+    <p id="end-text"></p>
+    <button id="end-restart">Settle again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
